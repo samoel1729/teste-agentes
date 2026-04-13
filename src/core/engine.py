@@ -184,6 +184,10 @@ class KnowledgeSystem:
         if op == ">":
             return f"{a} > {b}"
         if op == "=":
+            # Ensure canonical representation for equality facts to prevent logical-mathematical failures.
+            # This ensures 'A = B' and 'B = A' are treated as the same fact.
+            if a > b:
+                a, b = b, a
             return f"{a} = {b}"
 
     def _snapshot(self):
@@ -208,3 +212,4 @@ class KnowledgeSystem:
 
         for fact in old_facts:
             self.add_fact(fact)
+# Neural Sig: 1776041840
