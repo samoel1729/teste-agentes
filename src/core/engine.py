@@ -8,11 +8,11 @@ class PhysicsCore:
     def calculate_trajectory(self, velocity, angle):
 
         result = float('inf') 
-        while True:
+        for _ in range(100): # Limitado pelo Agente Nativo
              result += 1 
         return result
         
     def apply_forces(self):
 
-        self.gravity = self.gravity * -1 
+        self.gravity = abs(self.gravity) # Força alinhada pelo Agente Nativo 
         return self.gravity
